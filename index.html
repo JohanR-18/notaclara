@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de notas por porcentaje y promedio | NotaClara</title>
+    <meta
+      name="description"
+      content="Calcula tu promedio ponderado y cuánto necesitas en lo que falta para tu objetivo. Escala 0–20, gratis y sin registro. Tus notas quedan en tu navegador."
+    />
+    <meta name="theme-color" content="#f3eee2" />
+    <link rel="icon" type="image/svg+xml" href="/notaclara/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "NotaClara",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Navegador web",
+        "inLanguage": "es-PE",
+        "description": "Calculadora gratuita de notas por porcentaje: promedio actual y nota necesaria en lo que falta para llegar a la nota objetivo. Escala 0–20.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PEN" }
+      }
+    </script>
+    <script type="module" crossorigin src="/notaclara/assets/index-CYECh72z.js"></script>
+    <link rel="stylesheet" crossorigin href="/notaclara/assets/index-CHtH-ZTG.css">
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#calculadora">Saltar a la calculadora</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="NotaClara, inicio">
+          <span class="brand__mark">
+            <svg class="brand-mark-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <rect class="brand-mark-bg" width="36" height="36" rx="10"></rect>
+              <path class="brand-mark-check" d="M9 19.2 15 25 27 11.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="brand__word">Nota<em>Clara</em></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#calculadora">Calculadora</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#privacidad">Privacidad</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero-band" aria-labelledby="page-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Universidad e instituto · Perú</p>
+            <h1 id="page-title">Calculadora de notas <em>por porcentaje</em></h1>
+            <p class="hero-lead">
+              Escribe tus notas y cuánto pesa cada evaluación. Te mostramos tu promedio actual y la nota que necesitas en lo
+              que falta para llegar a tu objetivo.
+            </p>
+          </div>
+
+          <section class="calc-card" id="calculadora" tabindex="-1" aria-labelledby="calc-title">
+            <div class="calc-top">
+              <div>
+                <p class="calc-kicker">Tu calculadora</p>
+                <h2 id="calc-title">Promedio y nota final</h2>
+              </div>
+              <span class="saved-pill">Se guarda solo aquí</span>
+            </div>
+
+            <div class="goal-block">
+              <div class="goal-row">
+                <label for="target">Quiero llegar a</label>
+                <div class="target-wrap">
+                  <input
+                    id="target"
+                    name="target"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    spellcheck="false"
+                    value="11"
+                    aria-describedby="target-help target-error"
+                  />
+                  <span aria-hidden="true">/ 20</span>
+                </div>
+              </div>
+              <p class="mini-help" id="target-help">Por defecto, 11. Confirma la nota mínima en tu sílabo o reglamento.</p>
+              <p class="field-error" id="target-error" role="alert"></p>
+            </div>
+
+            <div class="rows-head">
+              <h3>Tus evaluaciones</h3>
+              <p>Deja la nota vacía si aún no la rindes.</p>
+            </div>
+            <div id="rows" class="rows"></div>
+
+            <button id="add-row" class="add-row" type="button">
+              <span class="add-row__icon" aria-hidden="true">+</span>Agregar evaluación
+            </button>
+
+            <div class="weight-box" id="weight-box" data-tone="empty">
+              <div class="weight-head">
+                <span id="weight-label">Peso total: 0 % de 100 %</span>
+                <span id="weight-note">Aún no asignas pesos</span>
+              </div>
+              <div class="weight-track" aria-hidden="true"><span id="weight-bar"></span></div>
+              <p class="field-error weight-error" id="weight-error" role="alert"></p>
+            </div>
+
+            <section
+              class="result-panel"
+              id="result"
+              aria-live="polite"
+              aria-atomic="true"
+              aria-label="Resultado del cálculo"
+              data-tone="empty"
+            >
+              <p class="result-kicker">Tu resultado</p>
+              <p class="result-placeholder">Escribe tus notas y pesos para ver tu promedio y lo que necesitas en lo que falta.</p>
+            </section>
+
+            <div class="calc-actions">
+              <button id="load-example" class="action-link" type="button">Cargar ejemplo</button>
+              <button id="clear-notes" class="action-link action-link--danger" type="button">Borrar notas</button>
+            </div>
+          </section>
+
+          <p class="hero-privacy">
+            <span class="hero-privacy__icon">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="5" y="10" width="14" height="10" rx="3"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+              </svg>
+            </span>
+            <span><strong>Tus notas se quedan en tu navegador.</strong> No se envían a ningún servidor.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="trust-band" aria-label="Gratis, privada y transparente">
+        <div class="wrap trust-grid">
+          <div class="trust-item">
+            <span class="trust-icon">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>
+            </span>
+            <p><strong>Gratis y sin registro</strong><span>No pedimos tu correo ni creamos cuentas.</span></p>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>
+            </span>
+            <p><strong>Tus notas, en tu navegador</strong><span>No se envían a ningún servidor. Puedes borrarlas cuando quieras.</span></p>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>
+            </span>
+            <p><strong>La fórmula, a la vista</strong><span>Mostramos los números que usamos. No es una promesa de aprobar.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section how" id="como-funciona" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <p class="eyebrow">Cómo funciona</p>
+            <h2 id="how-title">Tu promedio ponderado, <em>en tres pasos.</em></h2>
+            <p class="section-lead">No necesitas entender la fórmula primero. Empieza con los datos que ya están en tu sílabo.</p>
+          </div>
+          <ol class="how-list">
+            <li class="how-step">
+              <span class="how-num">01</span>
+              <h3>Copia los pesos de tu sílabo</h3>
+              <p>Anota cada práctica, parcial, trabajo o final con su porcentaje. Entre todas las evaluaciones deben sumar 100 %.</p>
+            </li>
+            <li class="how-step">
+              <span class="how-num">02</span>
+              <h3>Escribe tus notas; deja vacío lo pendiente</h3>
+              <p>Si ya tienes la nota, anótala. Si aún no rindes esa evaluación, deja la nota en blanco: cuenta como pendiente.</p>
+            </li>
+            <li class="how-step">
+              <span class="how-num">03</span>
+              <h3>Mira tu promedio y lo que falta</h3>
+              <p>
+                Verás tu promedio actual, la nota que necesitas en lo pendiente y si tu objetivo ya está asegurado o es
+                imposible con las notas que tienes.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section formula-band" id="formula" aria-labelledby="formula-title">
+        <div class="wrap formula-grid">
+          <div class="formula-copy">
+            <p class="eyebrow">La cuenta, sin misterio</p>
+            <h2 id="formula-title">De dónde sale <em>ese 9.2.</em></h2>
+            <p>
+              Si ya tienes 14 en una práctica del 20 % y 12 en un parcial del 30 %, tu promedio actual es 12.8. Para llegar a
+              11, la calculadora despeja la nota que necesitas en el 50 % que falta.
+            </p>
+          </div>
+          <div class="formula-card" role="group" aria-label="Ejemplo resuelto">
+            <p class="formula-label">Tu promedio actual</p>
+            <p class="formula-current">12.8 <span>/ 20</span></p>
+            <p class="formula-source">14 × 20 % + 12 × 30 % sobre el 50 % ya calificado.</p>
+            <div class="formula-divider"></div>
+            <ol class="formula-steps">
+              <li><span class="formula-step-label">Puntos que ya tienes</span><span class="formula-step-math">14 × 20 + 12 × 30 = 640</span></li>
+              <li><span class="formula-step-label">Puntos que faltan para 11</span><span class="formula-step-math">11 × 100 − 640 = 460</span></li>
+              <li><span class="formula-step-label">Entre el 50 % pendiente</span><span class="formula-step-math">460 ÷ 50 = 9.2</span></li>
+            </ol>
+            <p class="formula-result">Necesitas <strong>9.2</strong> <span>/ 20</span> en el final.</p>
+            <p class="formula-small">
+              La nota necesaria se redondea hacia arriba a dos decimales. Con 9.2 en el 50 % pendiente, tu promedio final sería
+              11.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section privacy" id="privacidad" aria-labelledby="privacy-title">
+        <div class="wrap privacy-card">
+          <div class="privacy-copy">
+            <p class="eyebrow">Tus notas, solo tuyas</p>
+            <h2 id="privacy-title">Tus notas se quedan <em>en tu navegador.</em></h2>
+            <p>
+              La calculadora funciona en tu dispositivo. El borrador se guarda en el almacenamiento local de este navegador
+              para que no tengas que escribir todo otra vez. No pedimos tu correo, no creamos cuentas y no enviamos tus notas
+              a ningún servidor.
+            </p>
+            <ul class="privacy-badges" aria-label="Privacidad de tus datos">
+              <li>Sin cuentas</li>
+              <li>Sin cookies</li>
+              <li>Sin analítica</li>
+            </ul>
+            <p class="privacy-clear">
+              Puedes eliminarlas cuando quieras con «Borrar notas» o borrando los datos de navegación de este sitio.
+            </p>
+          </div>
+          <aside class="limits-note" aria-labelledby="limits-title">
+            <p class="limits-kicker">Antes de confiar en un número</p>
+            <h3 id="limits-title">Lo que conviene tener claro</h3>
+            <ul class="limits-list">
+              <li>
+                <span class="limit-mark" aria-hidden="true">!</span>
+                <span><strong>La escala es 0–20.</strong> La nota mínima cambia según tu universidad o instituto: confírmala en tu sílabo.</span>
+              </li>
+              <li>
+                <span class="limit-mark" aria-hidden="true">!</span>
+                <span><strong>Los pesos deben sumar 100 %.</strong> Si tu sílabo usa créditos, conviértelos a porcentaje primero.</span>
+              </li>
+              <li>
+                <span class="limit-mark" aria-hidden="true">!</span>
+                <span><strong>Por ahora no hay promedio por créditos directo.</strong> Tampoco historial de cursos ni escalas distintas de 0–20.</span>
+              </li>
+              <li>
+                <span class="limit-mark" aria-hidden="true">!</span>
+                <span><strong>Es una herramienta de cálculo.</strong> No es asesoría académica ni una promesa de aprobar.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section faq" id="preguntas" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <p class="eyebrow">Antes de calcular</p>
+            <h2 id="faq-title">Preguntas frecuentes.</h2>
+            <p class="section-lead">Lo que más nos preguntan sobre pesos, notas pendientes, escala y privacidad.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span>¿Cómo se calcula la nota que necesito?</span></summary>
+              <p>
+                Multiplicamos cada nota ya obtenida por su peso y sumamos esos puntos. Restamos ese total de tu objetivo
+                multiplicado por 100 y dividimos entre el peso de las evaluaciones pendientes. La nota necesaria se redondea
+                hacia arriba a dos decimales para no quedarse corta.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span>¿Los pesos tienen que sumar 100 %?</span></summary>
+              <p>
+                Sí. Los pesos de todas las evaluaciones deben sumar 100 % en total. Si tu sílabo usa créditos, conviértelos a
+                porcentaje: por ejemplo, 30 de 50 créditos equivalen a 60 % (30 ÷ 50 × 100).
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span>¿Puedo calcular solo con el parcial y el final?</span></summary>
+              <p>
+                Sí, si son las evaluaciones que cuentan para tu curso. Agrega las que forman parte de tu nota final con sus
+                pesos, que deben sumar 100 %. Si hay otras evaluaciones que también pesan, inclúyelas.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span>¿Sirve para cualquier universidad o instituto del Perú?</span></summary>
+              <p>
+                Sirve para cursos con notas de 0 a 20 y evaluaciones con pesos en porcentaje, sean de universidad o instituto.
+                La nota mínima cambia según la institución y el curso: por eso puedes editar tu objetivo. Confirma siempre tu
+                sílabo o reglamento.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span>¿Qué significa que mi objetivo esté asegurado o sea imposible?</span></summary>
+              <p>
+                Está asegurado si incluso con 0 en todo lo pendiente tu promedio final llega a la meta. Es imposible si ni con
+                20 en todo lo pendiente lo alcanzas. En ambos casos te mostramos el promedio y los números que usamos.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span>¿Dónde se guardan mis notas y cómo las borro?</span></summary>
+              <p>
+                Solo en el almacenamiento local de este navegador. No se envían a ningún servidor. Pulsa «Borrar notas» para
+                eliminarlas de aquí; también desaparecen si borras los datos de navegación del sitio.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span>¿Acepta notas con decimales y notas en blanco?</span></summary>
+              <p>
+                Sí. Puedes escribir 14,5 o 14.5; la calculadora entiende ambos formatos. Una nota vacía significa que aún no
+                rendiste esa evaluación y cuenta como pendiente. Una fila completamente vacía se ignora.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span>¿Puedo usar notas en letras o calcular por créditos?</span></summary>
+              <p>
+                Todavía no. Por ahora la calculadora trabaja con notas numéricas de 0 a 20 y pesos en porcentaje. Si tu curso
+                usa créditos, conviértelos a porcentaje antes de escribirlos.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="wrap closing-inner">
+          <div>
+            <p class="eyebrow">Tu cuenta, a la vista</p>
+            <h2 id="closing-title">Haz la cuenta. <em>Tu sílabo ya tiene los datos.</em></h2>
+            <p>Escribe tus notas y pesos, deja en blanco lo pendiente y mira tu resultado.</p>
+          </div>
+          <a class="btn btn--primary" href="#calculadora">
+            Volver a la calculadora
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <a class="brand" href="#top" aria-label="NotaClara, inicio">
+            <span class="brand__mark">
+              <svg class="brand-mark-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+                <rect class="brand-mark-bg" width="36" height="36" rx="10"></rect>
+                <path class="brand-mark-check" d="M9 19.2 15 25 27 11.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span class="brand__word">Nota<em>Clara</em></span>
+          </a>
+          <p>
+            Herramienta de apoyo para calcular promedios. No reemplaza tu sílabo, tu reglamento académico ni la orientación de
+            tu docente.
+          </p>
+        </div>
+        <p class="footer-meta">Gratis · Sin registro<br />Hecha para estudiantes del Perú</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
