@@ -9,6 +9,27 @@
       content="Calcula tu promedio ponderado y cuánto necesitas en lo que falta para tu objetivo. Escala 0–20, gratis y sin registro. Tus notas quedan en tu navegador."
     />
     <meta name="theme-color" content="#f3eee2" />
+    <link rel="canonical" href="https://johanr-18.github.io/notaclara/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="NotaClara" />
+    <meta property="og:title" content="Calculadora de notas por porcentaje y promedio | NotaClara" />
+    <meta
+      property="og:description"
+      content="Calcula tu promedio y cuánto necesitas en lo que falta para llegar a tu objetivo. Escala 0–20, gratis y sin registro."
+    />
+    <meta property="og:url" content="https://johanr-18.github.io/notaclara/" />
+    <meta property="og:image" content="https://johanr-18.github.io/notaclara/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NotaClara: calcula cuánto necesitas en el final para aprobar" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora de notas por porcentaje y promedio | NotaClara" />
+    <meta
+      name="twitter:description"
+      content="Calcula tu promedio y cuánto necesitas en lo que falta para llegar a tu objetivo. Escala 0–20, gratis y sin registro."
+    />
+    <meta name="twitter:image" content="https://johanr-18.github.io/notaclara/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/notaclara/favicon.svg" />
     <script type="application/ld+json">
       {
@@ -19,12 +40,13 @@
         "operatingSystem": "Navegador web",
         "inLanguage": "es-PE",
         "description": "Calculadora gratuita de notas por porcentaje: promedio actual y nota necesaria en lo que falta para llegar a la nota objetivo. Escala 0–20.",
+        "url": "https://johanr-18.github.io/notaclara/",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PEN" }
       }
     </script>
-    <script type="module" crossorigin src="/notaclara/assets/index-CYECh72z.js"></script>
-    <link rel="stylesheet" crossorigin href="/notaclara/assets/index-CHtH-ZTG.css">
+    <script type="module" crossorigin src="/notaclara/assets/index-Aw7JwzmW.js"></script>
+    <link rel="stylesheet" crossorigin href="/notaclara/assets/index-ni05v1-l.css">
   </head>
   <body id="top">
     <a class="skip-link" href="#calculadora">Saltar a la calculadora</a>
@@ -59,6 +81,12 @@
               Escribe tus notas y cuánto pesa cada evaluación. Te mostramos tu promedio actual y la nota que necesitas en lo
               que falta para llegar a tu objetivo.
             </p>
+            <div class="hero-demo">
+              <button class="hero-example" id="hero-example" type="button" aria-controls="calculadora">
+                Probar con un ejemplo
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </div>
           </div>
 
           <section class="calc-card" id="calculadora" tabindex="-1" aria-labelledby="calc-title">
@@ -124,8 +152,10 @@
 
             <div class="calc-actions">
               <button id="load-example" class="action-link" type="button">Cargar ejemplo</button>
+              <button id="share-result" class="action-link" type="button" hidden>Compartir resultado</button>
               <button id="clear-notes" class="action-link action-link--danger" type="button">Borrar notas</button>
             </div>
+            <p class="share-status" id="share-status" role="status"></p>
           </section>
 
           <p class="hero-privacy">
@@ -367,6 +397,9 @@
             Herramienta de apoyo para calcular promedios. No reemplaza tu sílabo, tu reglamento académico ni la orientación de
             tu docente.
           </p>
+          <nav class="footer-guides" aria-label="Guías para calcular tus notas">
+            <a href="guias/">Guías para entender la cuenta <span aria-hidden="true">→</span></a>
+          </nav>
         </div>
         <p class="footer-meta">Gratis · Sin registro<br />Hecha para estudiantes del Perú</p>
       </div>

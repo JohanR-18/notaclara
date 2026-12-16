@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johanr-18.github.io/notaclara/sitemap.xml
